@@ -31,7 +31,7 @@ export const invitation = {
   },
 
   welcomeMessage:
-    'We cordially invite you to celebrate the wedding ceremony of   Dr. Obaidullah & Sana Parveen. As they begin their journey together in faith and love, your gracious presence and prayers will make this blessed occasion truly memorable.',
+    'We cordially invite you to celebrate the wedding ceremony of \nDr. Obaidullah & Sana Parveen. As they begin their journey together in faith and love, your gracious presence and prayers will make this blessed occasion truly memorable.',
 
   scratchTitle: 'Scratch to Reveal',
   scratchRevealText: 'Our forever begins',
