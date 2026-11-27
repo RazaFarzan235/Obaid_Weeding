@@ -14,6 +14,45 @@ function Divider() {
   );
 }
 
+/** Four-point sparkle used on the crescent mark and the divider under the Bismillah. */
+function starPoints(cx, cy, outer, inner) {
+  const points = [];
+  for (let i = 0; i < 8; i += 1) {
+    const radius = i % 2 === 0 ? outer : inner;
+    const angle = (Math.PI / 4) * i - Math.PI / 2;
+    points.push(`${cx + Math.cos(angle) * radius},${cy + Math.sin(angle) * radius}`);
+  }
+  return points.join(' ');
+}
+
+/** Gold crescent and stars, sitting above the Arabic the way a formal card does. */
+function CrescentMark() {
+  return (
+    <svg
+      viewBox="0 0 108 58"
+      className="mx-auto block"
+      style={{ width: 'clamp(4.25rem, 16vw, 5.75rem)', height: 'auto' }}
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="bismillah-gold" x1="20" y1="8" x2="70" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#efe2c2" />
+          <stop offset="48%" stopColor={accent} />
+          <stop offset="100%" stopColor="#8d7346" />
+        </linearGradient>
+        <mask id="bismillah-crescent">
+          <rect width="108" height="58" fill="black" />
+          <circle cx="40" cy="36" r="16.5" fill="white" />
+          <circle cx="49.5" cy="32.5" r="13.6" fill="black" />
+        </mask>
+      </defs>
+      <circle cx="40" cy="36" r="16.5" fill="url(#bismillah-gold)" mask="url(#bismillah-crescent)" />
+      <polygon points={starPoints(74, 15, 5.4, 2.1)} fill="url(#bismillah-gold)" />
+      <polygon points={starPoints(88, 26, 3.3, 1.25)} fill="url(#bismillah-gold)" />
+    </svg>
+  );
+}
+
 /** Thin gold rule with a small star, matching the line under the Bismillah. */
 function StarDivider() {
   return (
@@ -72,30 +111,35 @@ export default function FamilyIntro({ data }) {
       transition={{ duration: 0.9 }}
     >
       <div className="max-w-2xl mx-auto text-center relative">
-        {bismillah ? (
-          <p
-            dir="rtl"
-            lang="ar"
-            className="mb-1"
-            style={{
-              fontFamily: "'Aref Ruqaa', 'Amiri', serif",
-              fontWeight: 700,
-              fontSize: 'clamp(2rem, 10.5vw, 3.25rem)',
-              lineHeight: 1.9,
-              color: accent,
-              textShadow,
-            }}
-          >
-            {bismillah}
-          </p>
-        ) : null}
-        {bismillahTranslation ? (
-          <p
-            className="font-calligraphic italic text-base md:text-lg leading-relaxed"
-            style={{ color: textColor, opacity: 0.88 }}
-          >
-            {bismillahTranslation}
-          </p>
+        {bismillah || bismillahTranslation ? (
+          <div className="mb-1">
+            <CrescentMark />
+            {bismillah ? (
+              <p
+                dir="rtl"
+                lang="ar"
+                className="mt-1"
+                style={{
+                  fontFamily: "'Amiri', serif",
+                  fontWeight: 700,
+                  fontSize: 'clamp(1.75rem, 9.6vw, 2.9rem)',
+                  lineHeight: 1.85,
+                  color: textColor,
+                  textShadow,
+                }}
+              >
+                {bismillah}
+              </p>
+            ) : null}
+            {bismillahTranslation ? (
+              <p
+                className="font-calligraphic italic text-sm md:text-base leading-relaxed mt-1"
+                style={{ color: textColor, opacity: 0.72 }}
+              >
+                {bismillahTranslation}
+              </p>
+            ) : null}
+          </div>
         ) : null}
         {bismillah || bismillahTranslation ? <StarDivider /> : null}
 

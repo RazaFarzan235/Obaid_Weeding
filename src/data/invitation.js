@@ -15,7 +15,7 @@ export const invitation = {
   // "In loving memory" card shown right after the opening page. Leave `residence` empty to hide the "Resi:" line.
   family: {
     bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-    bismillahTranslation: 'In the name of Allah, the Most Beneficent & Merciful',
+    bismillahTranslation: 'In the name of Allah, the Most Gracious, the Most Merciful',
     memoryTitle: 'In Loving Memory Of',
     memoryNames: '(Late) Mr. Abdul Rauf Sahab\n& Mr. & Mrs. Abdullah Shaikh',
     groom: {
