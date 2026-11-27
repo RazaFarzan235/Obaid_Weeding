@@ -55,7 +55,7 @@ export const invitation = {
       name: 'Nikah Ceremony',
       dateTime: '2026-12-27T19:00',
       description:
-        '7:00 PM onwards (After Namaz - e - Maghrib)\nUttar Bhartiya Sangh Hall, BKC, Behind Asian Heart Hospital Road, Bandra (E), Mumbai-400051',
+        '7:00 PM onwards \n(After Namaz - e - Maghrib)\nUttar Bhartiya Sangh Hall, BKC, Behind Asian Heart Hospital Road, Bandra (E), Mumbai-400051',
     },
     {
       name: 'Reception / Walima',
